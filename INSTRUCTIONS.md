@@ -1,4 +1,4 @@
-# IskolarBayan: Setup and Handoff Instructions
+# IskolarBayan: Setup
 
 The frontend (HTML, CSS, JavaScript) is done and runs on mock data. The backend (controllers) still needs to be written and connected. This file explains where everything goes and how to run it.
 
