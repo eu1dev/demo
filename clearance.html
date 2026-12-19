@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clearance · IskolarBayan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img
+            class="crest"
+            src="img/pup-logo.png"
+            alt="Polytechnic University of the Philippines seal"
+            width="56"
+            height="56"
+          /><span class="brand-text"
+            ><span class="brand-top">Campus events</span
+            ><span class="brand-name">IskolarBayan</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="index.html">Events</a>
+          <a href="events.html">Manage events</a>
+          <a href="attendance.html">Attendance</a>
+          <a href="clearance.html" aria-current="page">Clearance</a>
+        </nav>
+        <a class="btn" href="index.html#register">Register a student</a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="tag">Semester clearance</span>
+        <h1>Semester clearance</h1>
+        <p class="lead">
+          Run clearance for an organization. Members with unpaid obligations are marked Not Cleared.
+        </p>
+      </section>
+      <section class="card" aria-labelledby="h-run">
+        <h2 id="h-run">Run clearance</h2>
+        <form id="clear-form">
+          <label
+            >Organization ID<input id="cl-org" type="number" min="1" value="1" required
+          /></label>
+          <label
+            >Academic year<input id="cl-ay" value="2026-2027" pattern="\d{4}-\d{4}" required
+          /></label>
+          <label
+            >Semester<select id="cl-sem">
+              <option>1st</option>
+              <option>2nd</option>
+            </select></label
+          >
+          <div class="full">
+            <button type="submit">Process clearance</button>
+            <button type="button" class="alt" id="refresh">Refresh results</button>
+          </div>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="h-res" style="margin-top: 1.25rem">
+        <h2 id="h-res">Results</h2>
+        <div id="results" aria-live="polite">
+          <p class="empty">Run clearance or refresh to see each member’s status.</p>
+        </div>
+      </section>
+    </main>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/clearance.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage events · IskolarBayan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img
+            class="crest"
+            src="img/pup-logo.png"
+            alt="Polytechnic University of the Philippines seal"
+            width="56"
+            height="56"
+          /><span class="brand-text"
+            ><span class="brand-top">Campus events</span
+            ><span class="brand-name">IskolarBayan</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="index.html">Events</a>
+          <a href="events.html" aria-current="page">Manage events</a>
+          <a href="attendance.html">Attendance</a>
+          <a href="clearance.html">Clearance</a>
+        </nav>
+        <a class="btn" href="index.html#register">Register a student</a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="tag">Event management</span>
+        <h1>Manage events</h1>
+        <p class="lead">
+          Create events and change their status. The database checks organization, venue capacity
+          and schedule conflicts.
+        </p>
+      </section>
+      <div class="grid">
+        <section class="card" aria-labelledby="h-create">
+          <h2 id="h-create">Create an event</h2>
+          <form id="create-form">
+            <label class="full">Event title<input id="c-title" required maxlength="150" /></label>
+            <label
+              >Organization ID<input id="c-org" type="number" min="1" value="1" required
+            /></label>
+            <label>Venue ID<input id="c-venue" type="number" min="1" value="1" required /></label>
+            <label>Date<input id="c-date" type="date" required /></label>
+            <label>Start time<input id="c-start" type="time" required /></label>
+            <label>End time<input id="c-end" type="time" required /></label>
+            <label
+              >Academic year<input id="c-ay" value="2026-2027" pattern="\d{4}-\d{4}" required
+            /></label>
+            <label
+              >Semester<select id="c-sem">
+                <option>1st</option>
+                <option>2nd</option>
+              </select></label
+            >
+            <label>Max slots<input id="c-slots" type="number" min="1" required /></label>
+            <label
+              >Status<select id="c-status">
+                <option>Pending</option>
+                <option>Approved</option>
+              </select></label
+            >
+            <div class="full"><button type="submit">Create event</button></div>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="h-update">
+          <h2 id="h-update">Update an event</h2>
+          <p class="hint">Fill in only the fields you want to change.</p>
+          <form id="update-form">
+            <label>Event ID<input id="u-id" type="number" min="1" required /></label>
+            <label
+              >Status<select id="u-status">
+                <option value="">No change</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Cancelled</option>
+              </select></label
+            >
+            <label>Venue ID<input id="u-venue" type="number" min="1" /></label>
+            <label>Max slots<input id="u-slots" type="number" min="1" /></label>
+            <label>Date<input id="u-date" type="date" /></label>
+            <label>Start time<input id="u-start" type="time" /></label>
+            <label>End time<input id="u-end" type="time" /></label>
+            <div class="full"><button type="submit">Save changes</button></div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/events.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attendance · IskolarBayan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html"
+          ><img
+            class="crest"
+            src="img/pup-logo.png"
+            alt="Polytechnic University of the Philippines seal"
+            width="56"
+            height="56"
+          /><span class="brand-text"
+            ><span class="brand-top">Campus events</span
+            ><span class="brand-name">IskolarBayan</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="index.html">Events</a>
+          <a href="events.html">Manage events</a>
+          <a href="attendance.html" aria-current="page">Attendance</a>
+          <a href="clearance.html">Clearance</a>
+        </nav>
+        <a class="btn" href="index.html#register">Register a student</a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="tag">QR check-in</span>
+        <h1>Attendance</h1>
+        <p class="lead">
+          Check students in with their QR token, correct a status, or review who attended.
+        </p>
+      </section>
+      <div class="grid">
+        <section class="card" aria-labelledby="h-in">
+          <h2 id="h-in">QR check-in</h2>
+          <form id="checkin-form">
+            <label class="full"
+              >QR token<input
+                id="qr"
+                required
+                autocomplete="off"
+                pattern="[0-9a-fA-F\-]{36}"
+                title="A 36-character token like 123e4567-e89b-12d3-a456-426614174000"
+            /></label>
+            <div class="full"><button type="submit">Check in student</button></div>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="h-fix">
+          <h2 id="h-fix">Correct attendance</h2>
+          <form id="fix-form">
+            <label>Registration ID<input id="fix-id" type="number" min="1" required /></label>
+            <label
+              >Status<select id="fix-status">
+                <option>Registered</option>
+                <option>Attended</option>
+                <option>Absent</option>
+              </select></label
+            >
+            <div class="full"><button type="submit">Save status</button></div>
+          </form>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="h-rep" style="margin-top: 1.25rem">
+        <h2 id="h-rep">Attendance report</h2>
+        <form id="report-form">
+          <label class="full"
+            >Event ID<input id="rep-event" type="number" min="1" value="1" required
+          /></label>
+          <div class="full"><button type="submit" class="alt">Show report</button></div>
+        </form>
+        <div id="report" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="js/mock-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/attendance.js"></script>
+  </body>
+</html>
